@@ -7,7 +7,14 @@ const app = express()
 const server = createServer(app)
 
 const io = new Server(server, {
-  cors: { origin: ['https://curlycoder.ca', 'http://localhost:5173'] },
+  cors: {
+    origin: [
+      'https://ringletdev.ca',
+      'https://www.ringletdev.ca',
+      'https://curlycoder.ca', // old domain, remove once it redirects
+      'http://localhost:5173',
+    ],
+  },
   maxHttpBufferSize: 1e4, // 10 KB: oversized packets are dropped
 })
 
